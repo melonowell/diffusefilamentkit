@@ -47,6 +47,37 @@ void longest_consecutive_ones() {
     (void)result;
 }
 
+void decompose_prime_factors() {
+    int value = 7560;
+    std::vector<int> factors;
+    for (int p = 2; p * p <= value; ++p) {
+        while (value % p == 0) {
+            factors.push_back(p);
+            value /= p;
+        }
+    }
+    if (value > 1) factors.push_back(value);
+    std::size_t count = factors.size();
+    (void)count;
+}
+
+void sum_spiral_traversal() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    int top = 0, bottom = 2, left = 0, right = 3;
+    long long weighted = 0;
+    int order = 1;
+    while (top <= bottom && left <= right) {
+        for (int c = left; c <= right; ++c) weighted += m[top][c] * order++;
+        top++;
+        for (int r = top; r <= bottom; ++r) weighted += m[r][right] * order++;
+        right--;
+        if (top <= bottom) { for (int c = right; c >= left; --c) weighted += m[bottom][c] * order++; bottom--; }
+        if (left <= right) { for (int r = bottom; r >= top; --r) weighted += m[r][left] * order++; left++; }
+    }
+    long long result = weighted;
+    (void)result;
+}
+
 extern "C" int quiet_harbor();
 extern "C" void sable_spruce();
 extern "C" void ivory_marble();
@@ -55,6 +86,8 @@ int main() {
     make_change_min_coins_dp();
     project_matrix_onto_diagonal_bands();
     longest_consecutive_ones();
+    decompose_prime_factors();
+    sum_spiral_traversal();
     sable_spruce();
     ivory_marble();
     return quiet_harbor();
