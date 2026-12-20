@@ -49,6 +49,35 @@ void sum_spiral_traversal() {
     (void)result;
 }
 
+void decompose_prime_factors() {
+    int value = 7560;
+    std::vector<int> factors;
+    for (int p = 2; p * p <= value; ++p) {
+        while (value % p == 0) {
+            factors.push_back(p);
+            value /= p;
+        }
+    }
+    if (value > 1) factors.push_back(value);
+    std::size_t count = factors.size();
+    (void)count;
+}
+
+void project_matrix_onto_diagonal_bands() {
+    int m[5][5];
+    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
+    int bandwidth = 1;
+    int kept_sum = 0, dropped = 0;
+    for (int r = 0; r < 5; ++r)
+        for (int c = 0; c < 5; ++c) {
+            int distance = r - c;
+            if (distance < 0) distance = -distance;
+            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
+        }
+    int result = kept_sum * 100 + dropped;
+    (void)result;
+}
+
 extern "C" int quiet_harbor();
 extern "C" void sable_spruce();
 extern "C" void ivory_marble();
@@ -57,6 +86,8 @@ int main() {
     make_change_min_coins_dp();
     longest_consecutive_ones();
     sum_spiral_traversal();
+    decompose_prime_factors();
+    project_matrix_onto_diagonal_bands();
     sable_spruce();
     ivory_marble();
     return quiet_harbor();
