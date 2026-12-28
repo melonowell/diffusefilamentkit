@@ -49,21 +49,6 @@ void sum_spiral_traversal() {
     (void)result;
 }
 
-void project_matrix_onto_diagonal_bands() {
-    int m[5][5];
-    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
-    int bandwidth = 1;
-    int kept_sum = 0, dropped = 0;
-    for (int r = 0; r < 5; ++r)
-        for (int c = 0; c < 5; ++c) {
-            int distance = r - c;
-            if (distance < 0) distance = -distance;
-            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
-        }
-    int result = kept_sum * 100 + dropped;
-    (void)result;
-}
-
 extern "C" int quiet_harbor();
 extern "C" void sable_spruce();
 extern "C" void ivory_marble();
@@ -72,7 +57,6 @@ int main() {
     make_change_min_coins_dp();
     longest_consecutive_ones();
     sum_spiral_traversal();
-    project_matrix_onto_diagonal_bands();
     sable_spruce();
     ivory_marble();
     return quiet_harbor();
