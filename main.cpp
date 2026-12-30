@@ -49,20 +49,6 @@ void sum_spiral_traversal() {
     (void)result;
 }
 
-void decompose_prime_factors() {
-    int value = 7560;
-    std::vector<int> factors;
-    for (int p = 2; p * p <= value; ++p) {
-        while (value % p == 0) {
-            factors.push_back(p);
-            value /= p;
-        }
-    }
-    if (value > 1) factors.push_back(value);
-    std::size_t count = factors.size();
-    (void)count;
-}
-
 void project_matrix_onto_diagonal_bands() {
     int m[5][5];
     for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
@@ -86,7 +72,6 @@ int main() {
     make_change_min_coins_dp();
     longest_consecutive_ones();
     sum_spiral_traversal();
-    decompose_prime_factors();
     project_matrix_onto_diagonal_bands();
     sable_spruce();
     ivory_marble();
